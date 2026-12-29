@@ -38,7 +38,7 @@ namespace FauxFace.Controllers
         [HttpPost]
         public async Task<string> Post([FromBody] UserActionEvent value)
         {
-            Console.WriteLine($"Recieved a UserAction event via POST: {JsonConvert.SerializeObject(value)}");
+            Console.WriteLine($"Received a UserAction event via POST: {JsonConvert.SerializeObject(value)}");
 
             if (value.ActionName == "FauxFacePlugin View Results")
             {
@@ -121,7 +121,7 @@ namespace FauxFace.Controllers
             }
             catch (ApiException ex) when (ex.StatusCode == 409)
             {
-                //Bookmark already exist. Delete and add again.
+                //Bookmark already exists. Delete and add again.
                 if (ex.Headers.TryGetValue("Location", out var locations))
                 {
                     var location = locations.FirstOrDefault();
@@ -136,7 +136,7 @@ namespace FauxFace.Controllers
         [HttpGet]
             public string Get()
             {
-                Console.WriteLine("Recieved a UserAction via GET, showing results view.");
+                Console.WriteLine("Received a UserAction via GET, showing results view.");
 
                 Response.ContentType = "text/html";
 
